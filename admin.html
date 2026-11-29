@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>글쓰기 도구 | 피움에듀컴퍼니 홈페이지</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  body{padding-bottom:40px;background:var(--ivory)}
+  .admin-wrap{width:min(100% - 32px,760px);margin:0 auto;padding:24px 0 60px}
+  .admin-head{padding:8px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .admin-head h1{font-size:24px}
+  .admin-head p{color:var(--muted);font-size:13.5px;margin-top:6px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+  .panel h2{font-size:15.5px;margin-bottom:8px}
+  .panel p.hint{font-size:12.3px;color:var(--muted);line-height:1.7;margin-bottom:10px}
+  .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  .status{font-size:13px;border-radius:12px;padding:11px 14px;margin-top:10px;line-height:1.6;display:none;white-space:pre-wrap}
+  .status.show{display:block}
+  .status.ok{background:#E8F0E4;color:#1F3A2E}
+  .status.err{background:#FBE7E2;color:#8A3A26}
+  .status.wait{background:var(--ivory-2);color:var(--muted)}
+  .mini{font-size:11.8px;color:var(--muted);line-height:1.7}
+  ol.steps{display:grid;gap:7px;font-size:13px;color:var(--muted);padding-left:18px;list-style:decimal}
+  code{background:var(--ivory-2);border-radius:6px;padding:2px 6px;font-size:12px}
+  .thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--sage-soft);margin-top:10px;display:none}
+  .thumb.show{display:block}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="admin-head">
+    <h1>소식 글쓰기 도구</h1>
+    <p>여기서 글을 쓰면 피움에듀컴퍼니 홈페이지 ‘소식’ 게시판(<a href="index.html#news">index.html#news</a>)에 바로 올라갑니다. 이 페이지는 검색에 나오지 않도록 막아 두었습니다.</p>
+  </div>
+
+  <section class="panel">
+    <h2>1. GitHub 연결 설정</h2>
+    <p class="hint">처음 한 번만 하면 됩니다. GitHub에서 <b>이 저장소만</b> 고칠 수 있는 토큰을 만들어 붙여 넣으세요. 토큰은 이 브라우저에만 저장되고 홈페이지에는 올라가지 않습니다.</p>
+    <div class="row">
+      <div class="field">
+        <label for="aOwner">저장소 주인</label>
+        <input id="aOwner" value="kks1213-png" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="aRepo">저장소 이름</label>
+        <input id="aRepo" value="kks1213-png.github.io" autocomplete="off">
+      </div>
+    </div>
+    <div class="field">
+      <label for="aToken">GitHub 토큰 (fine-grained, Contents: Read and write)</label>
+      <input id="aToken" type="password" placeholder="github_pat_..." autocomplete="off">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="aBranch">브랜치</label>
+        <input id="aBranch" value="main" autocomplete="off">
+      </div>
+      <div class="field" style="display:flex;align-items:flex-end">
+        <button class="btn btn-primary btn-block" type="button" id="saveSettings">설정 저장</button>
+      </div>
+    </div>
+    <p class="mini">토큰 만드는 곳: GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token → Repository access: Only select repositories → <code>kks1213-png.github.io</code> → Permissions: Contents <b>Read and write</b> → 만료일 지정 후 생성.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. 글 내용</h2>
+    <div class="row">
+      <div class="field">
+        <label for="pType">분류</label>
+        <select id="pType">
+          <option>수업 소식</option>
+          <option>꽃·원예 정보</option>
+          <option>계절 행사</option>
+          <option>공지</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pDate">날짜</label>
+        <input id="pDate" type="date">
+      </div>
+    </div>
+    <div class="field">
+      <label for="pTitle">제목</label>
+      <input id="pTitle" type="text" placeholder="예) 12월 크리스마스 리스 클래스 안내">
+    </div>
+    <div class="field">
+      <label for="pExcerpt">짧은 소개 (카드에 보이는 2~3문장)</label>
+      <textarea id="pExcerpt" placeholder="카드에 보일 내용을 2~3문장으로 적어 주세요."></textarea>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="pLink">연결할 주소 (없으면 비워 두세요)</label>
+        <input id="pLink" type="url" placeholder="https://blog.naver.com/ks1213/... 또는 #cert">
+      </div>
+      <div class="field">
+        <label for="pLinkLabel">버튼 이름</label>
+        <input id="pLinkLabel" type="text" placeholder="예) 블로그에서 보기">
+      </div>
+    </div>
+    <div class="field">
+      <label for="pSource">출처 표시</label>
+      <input id="pSource" type="text" placeholder="예) 네이버 블로그 / 티스토리 · 꽃집언니 / 피움에듀컴퍼니">
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. 사진 (선택)</h2>
+    <p class="hint">사진을 올리면 홈페이지 <code>assets/posts/</code> 폴더에 저장됩니다. 가로 1200px 정도, 1MB 이하 JPG를 권장합니다.</p>
+    <div class="field">
+      <label for="pImage">사진 파일</label>
+      <input id="pImage" type="file" accept="image/jpeg,image/png,image/webp">
+    </div>
+    <img class="thumb" id="pThumb" alt="고른 사진 미리보기">
+    <div class="field">
+      <label for="pImageAlt">또는 이미 홈페이지에 있는 사진 고르기</label>
+      <select id="pImageAlt">
+        <option value="">— 사진 없이 올리기 —</option>
+        <option value="assets/img/cert-class.jpg">자격증반 · 센터피스</option>
+        <option value="assets/img/gallery-1.jpg">센터피스 작품</option>
+        <option value="assets/img/gallery-2.jpg">플로리스트 클래스</option>
+        <option value="assets/img/gallery-3.jpg">공기정화식물 심기</option>
+        <option value="assets/img/gallery-4.jpg">직원 역량강화 교육</option>
+        <option value="assets/img/gallery-6.jpg">꽃바구니</option>
+        <option value="assets/img/gallery-9.jpg">온빛초 스와그</option>
+        <option value="assets/img/gallery-10.jpg">찾아가는 수업</option>
+        <option value="assets/img/program-school.jpg">학교 원예체험</option>
+        <option value="assets/img/program-company.jpg">기업 힐링 워크숍</option>
+        <option value="assets/img/program-community.jpg">복지관 수업</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. 올리기</h2>
+    <p class="hint">‘게시판에 올리기’를 누르면 GitHub에 저장되고, 1~2분 뒤 홈페이지 소식 게시판에 나타납니다.</p>
+    <button class="btn btn-primary btn-block btn-lg" type="button" id="publish">게시판에 올리기</button>
+    <div class="status" id="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>빠르게 올리는 다른 방법</h2>
+    <ol class="steps">
+      <li><b>코코에게 보내기</b> — 글과 사진을 채팅으로 보내면 게시판에 정리해 올려 드립니다. 가장 빠릅니다.</li>
+      <li><b>이 페이지</b> — 브라우저에서 직접 쓰고 사진까지 올릴 때.</li>
+      <li><b>GitHub에서 직접</b> — <code>data/posts.json</code> 파일을 열어 글 한 줄을 추가해도 됩니다.</li>
+    </ol>
+    <p class="mini" style="margin-top:10px">토큰을 잃어버렸거나 새로 만들었을 때는 위 1번에 다시 넣고 ‘설정 저장’을 누르면 됩니다. 쓰지 않을 때는 GitHub에서 토큰을 지우면 됩니다.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEYS = { owner: 'pium_gh_owner', repo: 'pium_gh_repo', branch: 'pium_gh_branch', token: 'pium_gh_token' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function load() {
+    if (localStorage.getItem(KEYS.owner)) $('aOwner').value = localStorage.getItem(KEYS.owner);
+    if (localStorage.getItem(KEYS.repo)) $('aRepo').value = localStorage.getItem(KEYS.repo);
+    if (localStorage.getItem(KEYS.branch)) $('aBranch').value = localStorage.getItem(KEYS.branch);
+    if (localStorage.getItem(KEYS.token)) $('aToken').value = localStorage.getItem(KEYS.token);
+    var d = new Date();
+    $('pDate').value = d.toISOString().slice(0, 10);
+  }
+  load();
+
+  $('saveSettings').addEventListener('click', function () {
+    localStorage.setItem(KEYS.owner, $('aOwner').value.trim());
+    localStorage.setItem(KEYS.repo, $('aRepo').value.trim());
+    localStorage.setItem(KEYS.branch, ($('aBranch').value.trim() || 'main'));
+    localStorage.setItem(KEYS.token, $('aToken').value.trim());
+    show('ok', '설정을 이 브라우저에 저장했습니다.');
+  });
+
+  var statusEl = $('status');
+  function show(kind, msg) {
+    statusEl.className = 'status show ' + kind;
+    statusEl.textContent = msg;
+  }
+
+  $('pImage').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    var thumb = $('pThumb');
+    if (!f) { thumb.classList.remove('show'); return; }
+    var url = URL.createObjectURL(f);
+    thumb.src = url;
+    thumb.classList.add('show');
+  });
+
+  function cfg() {
+    var owner = $('aOwner').value.trim();
+    var repo = $('aRepo').value.trim();
+    var branch = $('aBranch').value.trim() || 'main';
+    var token = $('aToken').value.trim();
+    if (!owner || !repo || !token) throw new Error('1번에서 저장소와 토큰을 먼저 저장해 주세요.');
+    return { owner: owner, repo: repo, branch: branch, token: token };
+  }
+
+  function api(c, path, opts) {
+    opts = opts || {};
+    return fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo + path, {
+      method: opts.method || 'GET',
+      headers: {
+        'Authorization': 'Bearer ' + c.token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error((j && j.message ? j.message : 'GitHub 오류 ') + ' (' + r.status + ')');
+        return j;
+      });
+    });
+  }
+
+  function toBase64(buf) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result).split(',')[1]); };
+      reader.onerror = reject;
+      reader.readAsDataURL(buf);
+    });
+  }
+
+  function utf8ToBase64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function base64ToUtf8(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function slug(s) {
+    return String(s).trim().toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'post';
+  }
+
+  $('publish').addEventListener('click', function () {
+    var btn = this;
+    var c;
+    try { c = cfg(); } catch (e) { show('err', e.message); return; }
+
+    var title = $('pTitle').value.trim();
+    var excerpt = $('pExcerpt').value.trim();
+    if (!title || !excerpt) { show('err', '제목과 짧은 소개를 적어 주세요.'); return; }
+
+    var date = $('pDate').value || new Date().toISOString().slice(0, 10);
+    var type = $('pType').value;
+    var link = $('pLink').value.trim();
+    var linkLabel = $('pLinkLabel').value.trim();
+    var source = $('pSource').value.trim() || '피움에듀컴퍼니';
+    var file = $('pImage').files && $('pImage').files[0];
+    var altImage = $('pImageAlt').value;
+
+    btn.disabled = true;
+    show('wait', '올리는 중입니다…');
+
+    var imagePath = '';
+    var step = Promise.resolve();
+
+    if (file) {
+      if (file.size > 3 * 1024 * 1024) { show('err', '사진은 3MB 이하로 줄여 주세요.'); btn.disabled = false; return; }
+      imagePath = 'assets/posts/' + date.replace(/-/g, '') + '-' + slug(title).replace(/[가-힣]/g, '') + '-' + Date.now().toString().slice(-5) + (file.name.match(/\.(jpg|jpeg|png|webp)$/i) ? file.name.match(/\.(jpg|jpeg|png|webp)$/i)[0].toLowerCase() : '.jpg');
+      step = step.then(function () { return toBase64(file); }).then(function (b64) {
+        return api(c, '/contents/' + imagePath, {
+          method: 'PUT',
+          body: { message: '소식 사진 추가: ' + title, content: b64, branch: c.branch }
+        });
+      });
+    } else if (altImage) {
+      imagePath = altImage;
+    }
+
+    step.then(function () {
+      return api(c, '/contents/data/posts.json?ref=' + encodeURIComponent(c.branch));
+    }).then(function (fileInfo) {
+      var text = base64ToUtf8(fileInfo.content);
+      var data = JSON.parse(text);
+      if (!Array.isArray(data.posts)) data.posts = [];
+
+      var ids = {};
+      data.posts.forEach(function (p) { ids[p.id] = true; });
+      var baseId = date + '-' + slug(title).slice(0, 24);
+      var id = baseId, n = 2;
+      while (ids[id]) { id = baseId + '-' + n; n++; }
+
+      data.posts.unshift({
+        id: id,
+        type: type,
+        title: title,
+        excerpt: excerpt,
+        date: date,
+        image: imagePath,
+        link: link,
+        linkLabel: linkLabel || (link ? '자세히 보기' : ''),
+        source: source,
+        pinned: false
+      });
+      data.updated = date;
+
+      return api(c, '/contents/data/posts.json', {
+        method: 'PUT',
+        body: {
+          message: '소식 글 추가: ' + title,
+          content: utf8ToBase64(JSON.stringify(data, null, 2) + '\n'),
+          sha: fileInfo.sha,
+          branch: c.branch
+        }
+      });
+    }).then(function () {
+      show('ok', '올렸습니다. 1~2분 뒤 홈페이지 소식 게시판에 나타납니다.\nhttps://' + c.owner + '.github.io/#news');
+      $('pTitle').value = '';
+      $('pExcerpt').value = '';
+      $('pLink').value = '';
+      $('pLinkLabel').value = '';
+      $('pImage').value = '';
+      $('pThumb').classList.remove('show');
+      btn.disabled = false;
+    }).catch(function (e) {
+      show('err', '올리지 못했습니다: ' + e.message + '\n토큰 권한(Contents: Read and write)과 저장소 이름을 확인해 주세요.');
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
