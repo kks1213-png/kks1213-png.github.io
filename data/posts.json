@@ -1,0 +1,106 @@
+{
+  "updated": "2026-11-29",
+  "notice": "이 파일의 posts 배열에 글을 추가하면 홈페이지 '소식' 게시판에 바로 나타납니다. 형식은 docs/글쓰기-안내.md 참고.",
+  "posts": [
+    {
+      "id": "2026-11-29-cert-winter",
+      "type": "공지",
+      "title": "2026 겨울 원예강사·플로리스트 자격증반 모집",
+      "excerpt": "12월 16일(수)·18일(금) 이틀 단기 집중. 소수 정원, 실습 중심으로 원예강사와 플로리스트 자격 과정을 엽니다. 자격 발급기관은 한국역량인증협회입니다.",
+      "date": "2026-11-29",
+      "image": "assets/img/cert-class.jpg",
+      "link": "#cert",
+      "linkLabel": "자격증반 안내 보기",
+      "source": "피움에듀컴퍼니",
+      "pinned": true
+    },
+    {
+      "id": "2026-11-28-onbit-swag",
+      "type": "수업 소식",
+      "title": "전주 온빛초 6학년 295명과 스와그 만들기",
+      "excerpt": "학년 전체가 함께한 단체 원예수업. 1인 1작품으로 계절 가지와 리본을 다듬어 스와그를 완성했습니다.",
+      "date": "2026-11-28",
+      "image": "assets/img/gallery-9.jpg",
+      "link": "https://blog.naver.com/ks1213",
+      "linkLabel": "블로그에서 보기",
+      "source": "네이버 블로그"
+    },
+    {
+      "id": "2026-11-27-christmas-gift",
+      "type": "계절 행사",
+      "title": "크리스마스 단체선물 — 포인세티아·아라우카리아",
+      "excerpt": "기관·학교 단체선물용으로 예산에 맞춰 구성하는 겨울 식물. 최소 2~3만 원대부터 인원에 맞춰 제안합니다.",
+      "date": "2026-11-27",
+      "image": "assets/img/gallery-6.jpg",
+      "link": "https://blog.naver.com/ks1213/224494937337",
+      "linkLabel": "글 보러 가기",
+      "source": "네이버 블로그"
+    },
+    {
+      "id": "2026-11-26-winter-bouquet",
+      "type": "꽃·원예 정보",
+      "title": "겨울에 꽃다발 오래 보는 법 5가지",
+      "excerpt": "줄기 끝 사선으로 자르기, 물 갈아주는 주기, 난방 바람 피하기까지. 겨울철 절화를 하루라도 더 오래 두는 방법입니다.",
+      "date": "2026-11-26",
+      "image": "assets/img/gallery-1.jpg",
+      "link": "https://ksflower2.tistory.com",
+      "linkLabel": "꽃집언니에서 보기",
+      "source": "티스토리 · 꽃집언니"
+    },
+    {
+      "id": "2026-11-25-christmas-class",
+      "type": "계절 행사",
+      "title": "12월 크리스마스 리스·센터피스 원데이 클래스",
+      "excerpt": "기업 연말 행사, 교직원 연수, 학부모 모임에 맞춘 12월 한정 프로그램. 생화·조화 모두 가능하며 인원과 예산에 맞춰 조율합니다.",
+      "date": "2026-11-25",
+      "image": "assets/img/gallery-3.jpg",
+      "link": "#programs",
+      "linkLabel": "프로그램 보기",
+      "source": "피움에듀컴퍼니"
+    },
+    {
+      "id": "2026-11-24-school-2026",
+      "type": "수업 소식",
+      "title": "송천초·금암초·덕진초 원예체험 현장",
+      "excerpt": "학급 단위로 진행한 공기정화식물 심기와 테라리움 수업. 재료 준비부터 작품 포장까지 강사가 함께합니다.",
+      "date": "2026-11-24",
+      "image": "assets/img/program-school.jpg",
+      "link": "https://ksflower2.tistory.com",
+      "linkLabel": "수업 이야기 보기",
+      "source": "티스토리 · 꽃집언니"
+    },
+    {
+      "id": "2026-11-22-airplant",
+      "type": "꽃·원예 정보",
+      "title": "실내 공기정화식물, 어떤 걸 고를까",
+      "excerpt": "햇빛과 물 주는 습관에 따라 고르는 식물이 다릅니다. 교실·사무실·복지관에 맞는 식물과 관리 요령을 정리했습니다.",
+      "date": "2026-11-22",
+      "image": "assets/img/gallery-10.jpg",
+      "link": "https://casper3.tistory.com",
+      "linkLabel": "글 보러 가기",
+      "source": "티스토리 · 한농대생"
+    },
+    {
+      "id": "2026-11-21-horti-trend",
+      "type": "꽃·원예 정보",
+      "title": "화훼산업 동향 — 네덜란드 온실에서 배운 것",
+      "excerpt": "온실 운영과 유통 구조, 계절 상품 기획까지. 꽃을 가르치는 사람이 알아두면 좋은 산업 이야기를 카드로 정리했습니다.",
+      "date": "2026-11-21",
+      "image": "assets/img/gallery-7.jpg",
+      "link": "https://www.instagram.com/piumkks",
+      "linkLabel": "인스타그램에서 보기",
+      "source": "인스타그램"
+    },
+    {
+      "id": "2026-11-18-inquiry",
+      "type": "공지",
+      "title": "출강 문의, 일정·인원·예산만 알려주세요",
+      "excerpt": "재료와 도구는 강사가 준비해 갑니다. 기관은 장소와 인원만 알려주시면 되고, 예산에 맞춰 프로그램을 새로 구성해 드립니다.",
+      "date": "2026-11-18",
+      "image": "assets/img/program-company.jpg",
+      "link": "#contact",
+      "linkLabel": "문의 남기기",
+      "source": "피움에듀컴퍼니"
+    }
+  ]
+}
