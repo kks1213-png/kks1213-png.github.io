@@ -136,7 +136,7 @@
       '<div class="post-body">' +
         '<div class="post-top">' +
           '<span class="badge ' + (badge || '') + '">' + (p.type || '소식') + '</span>' +
-          '<time datetime="' + (p.date || '') + '">' + (p.date || '').replace(/-/g, '.') + '</time>' +
+          '<time datetime="' + (p.date || '') + '">' + (p.date || '').replace(/-/g, '. ') + '</time>' +
         '</div>' +
         '<h3>' + p.title + '</h3>' +
         '<p>' + (p.excerpt || '') + '</p>' +
