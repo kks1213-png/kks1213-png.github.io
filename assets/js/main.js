@@ -103,7 +103,7 @@
   var allPosts = [];
 
   var BADGE_CLASS = {
-    '꽃·원예 정보': 'info',
+    '오늘의 뉴스': 'news', '꽃·원예 정보': 'info',
     '계절 행사': 'season',
     '공지': 'notice',
     '수업 소식': ''
@@ -191,7 +191,7 @@
   })();
 
   if (filterBox) {
-    filterBox.addEventListener('click', function (e) {
+    if (!filterBox.querySelector('.chip[data-type="오늘의 뉴스"]')) { var nc = document.createElement('button'); nc.className = 'chip'; nc.setAttribute('aria-pressed', 'false'); nc.setAttribute('data-type', '오늘의 뉴스'); nc.textContent = '오늘의 뉴스'; var sf = filterBox.querySelector('.chip[data-type="수업 소식"]'); filterBox.insertBefore(nc, sf || filterBox.firstChild); } filterBox.addEventListener('click', function (e) {
       var chip = e.target.closest('.chip');
       if (!chip) return;
       var type = chip.getAttribute('data-type');
