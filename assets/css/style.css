@@ -290,7 +290,7 @@ figure{margin:0}
 .badge{background:var(--sage-soft);color:var(--forest);border-radius:999px;padding:4px 9px;font-weight:700;font-size:10.8px}
 .badge.info{background:#E8F0E4}
 .badge.season{background:var(--coral-soft);color:#9A4A35}
-.badge.notice{background:#EDEAF7;color:#4A3F7A}
+.badge.notice{background:#EDEAF7;color:#4A3F7A}.badge.news{background:#E4EEF6;color:#2C5773}.post-media:empty{display:none}
 .post h3{font-size:15.5px;line-height:1.45}
 .post p{font-size:13px;color:var(--muted);line-height:1.7}
 .post-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
