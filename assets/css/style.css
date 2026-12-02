@@ -188,8 +188,12 @@ figure{margin:0}
 
 /* ---------- 대표 소개 ---------- */
 .instructor-grid{display:grid;gap:24px}
-.instructor-photo{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.instructor-photos{display:grid;gap:14px;align-content:center}
+.instructor-photo{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);position:relative;margin:0}
 .instructor-photo img{width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 30%}
+.instructor-photo-sub{width:78%;margin-left:auto}
+.instructor-photos .instructor-photo-sub img{aspect-ratio:16/9;object-position:50% 42%}
+@media (max-width:859.98px){.instructor-photo-sub{width:100%;margin-left:0}}
 .instructor-photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:650;color:var(--forest)}
 .instructor-body h2{font-size:clamp(21px,4.6vw,28px)}
 .instructor-role{margin-top:6px;color:var(--coral);font-size:13.5px;font-weight:650}
