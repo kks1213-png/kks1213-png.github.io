@@ -52,6 +52,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 dl,dd,dt{margin:0}
 figure{margin:0}
 ::selection{background:var(--sage-soft)}
+.nowrap{white-space:nowrap}
 
 .wrap{width:min(100% - 36px,1080px);margin-inline:auto}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--forest);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:999}
@@ -153,7 +154,7 @@ figure{margin:0}
 .hero-actions .btn{flex:1 1 auto;min-width:140px}
 .trust{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .trust li{font-size:12px;font-weight:600;color:var(--forest-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
-.hero-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.hero-quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}
 .hero-quick a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-size:12.5px;font-weight:650;color:var(--forest-2);box-shadow:var(--shadow-sm)}
 .hero-quick svg{width:20px;height:20px;color:var(--sage)}
 @media (min-width:860px){
@@ -162,7 +163,7 @@ figure{margin:0}
   .hero-photo-card{order:2}
   .hero-copy{order:1}
   .hero-photo-card img{aspect-ratio:4/4.9}
-  .hero-quick{grid-template-columns:repeat(3,1fr)}
+  .hero-quick{grid-template-columns:repeat(4,1fr)}
 }
 
 /* 키워드 띠 */
@@ -412,6 +413,89 @@ figure{margin:0}
   .reveal.is-in{animation:rise .55s ease both}
 }
 @keyframes rise{from{opacity:.001;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- 꽃·식물 쇼핑 ---------- */
+.shop-grid{display:grid;gap:14px}
+.shop-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.shop-media{position:relative;display:block;background:var(--sage-soft)}
+.shop-media img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .5s ease}
+.shop-media:hover img{transform:scale(1.03)}
+.shop-flag{position:absolute;left:12px;top:12px;background:rgba(31,58,46,.86);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+.shop-body{padding:15px 16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+.shop-body h3{font-size:15.5px;line-height:1.42}
+.shop-body p{font-size:12.8px;color:var(--muted);line-height:1.68}
+.shop-body .shop-price{font-family:var(--serif);font-size:17.5px;color:var(--forest);font-weight:600;margin-top:auto;line-height:1.4}
+.shop-body .btn{margin-top:4px}
+.shop-store{display:flex;justify-content:center;margin-top:16px}
+.shop-store .btn{width:100%;max-width:420px}
+@media (min-width:560px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.shop-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+
+/* ---------- 출간 도서 ---------- */
+.book-layout{display:grid;gap:22px;align-items:start}
+.book-cover{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:11px;box-shadow:var(--shadow);max-width:340px;margin-inline:auto}
+.book-cover img{width:100%;height:auto;border-radius:12px}
+.book-cover figcaption{font-size:11.5px;color:var(--muted);text-align:center;padding:10px 0 2px}
+.book-kicker{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--coral)}
+.book-info h3{font-size:clamp(22px,5vw,30px);margin:6px 0 4px}
+.book-author{font-size:13px;color:var(--muted);font-weight:600}
+.book-lead{margin-top:12px;font-size:14.2px;color:var(--muted);line-height:1.8}
+.book-spec{margin-top:16px;border-top:1px solid var(--line)}
+.book-spec>div{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.2px}
+.book-spec dt{color:var(--muted);font-weight:600}
+.book-spec dd{color:var(--ink)}
+.book-soon{display:inline-block;margin-left:6px;background:var(--coral-soft);color:#9A4A35;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;vertical-align:2px}
+.book-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.book-actions .btn{flex:1 1 160px}
+.book-note{margin-top:12px;font-size:11.8px;color:var(--muted);line-height:1.65}
+.book-row{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;display:grid;gap:14px;box-shadow:var(--shadow-sm)}
+.book-row h3{font-size:17px;margin:5px 0 6px}
+.book-row p{font-size:13.4px;color:var(--muted);line-height:1.78}
+.book-row .btn{justify-self:start}
+@media (min-width:860px){
+  .book-layout{grid-template-columns:.4fr .6fr;gap:36px}
+  .book-cover{max-width:none;width:100%;margin-inline:0}
+  .book-row{grid-template-columns:1fr auto;align-items:center;padding:22px 24px}
+  .book-row .btn{justify-self:end}
+}
+
+/* ---------- 기업 B2B ---------- */
+.b2b-effects{display:grid;gap:12px;margin-bottom:16px}
+.b2b-effects li{background:rgba(255,255,255,.06);border:1px solid rgba(201,219,195,.18);border-radius:16px;padding:18px}
+.b2b-num{display:inline-block;font-family:var(--serif);font-size:12px;color:#B9CDB0;border:1px solid rgba(185,205,176,.4);border-radius:999px;padding:3px 10px}
+.b2b-effects h3{font-size:15.5px;margin:10px 0 6px}
+.b2b-effects p{font-size:12.9px;color:#C4D2C4;line-height:1.7}
+.b2b-panel{display:grid;gap:16px;background:rgba(255,255,255,.05);border:1px solid rgba(201,219,195,.18);border-radius:var(--radius-lg);padding:18px}
+.b2b-panel-body h3{font-size:16px;margin-bottom:10px}
+.b2b-facts{display:grid;gap:0}
+.b2b-facts>div{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid rgba(201,219,195,.16);font-size:13px}
+.b2b-facts dt{color:#B9CDB0;font-weight:650}
+.b2b-facts dd{color:#F3F1E8}
+.b2b-tags-label{margin-top:14px;font-size:11.3px;letter-spacing:.1em;color:#B9CDB0;font-weight:700}
+.b2b-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.b2b-tags li{font-size:11.8px;color:#E6EFE1;border:1px solid rgba(201,219,195,.35);border-radius:8px;padding:5px 9px}
+.b2b-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.b2b-actions .btn{flex:1 1 170px}
+.b2b-note{margin-top:12px;font-size:11.8px;color:#C4D2C4;line-height:1.65}
+.b2b-figure{border-radius:14px;overflow:hidden;border:1px solid rgba(201,219,195,.2);align-self:start;background:rgba(0,0,0,.12)}
+.b2b-figure img{width:100%;height:auto}
+.b2b-figure figcaption{font-size:11.5px;color:#C4D2C4;padding:9px 12px}
+.section-dark .btn-ghost{color:#F3F1E8;border-color:rgba(201,219,195,.45)}
+.section-dark .btn-ghost:hover{background:rgba(255,255,255,.08)}
+@media (min-width:760px){
+  .b2b-effects{grid-template-columns:repeat(3,1fr);gap:14px}
+  .b2b-panel{grid-template-columns:1.3fr .7fr;padding:24px;gap:24px}
+}
+
+/* ---------- 자격증 3종 ---------- */
+.course-grid{display:grid;gap:12px;margin-top:20px}
+.course-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.course-key{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:#9A4A35;background:var(--coral-soft);border-radius:999px;padding:4px 10px}
+.course-card h3{font-size:17px;margin:10px 0 2px}
+.course-card ul{display:grid;gap:5px;margin-top:10px}
+.course-card li{font-size:12.8px;color:var(--muted);padding-left:14px;position:relative;line-height:1.6}
+.course-card li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--sage)}
+@media (min-width:760px){.course-grid{grid-template-columns:repeat(3,1fr);gap:14px}}
 
 /* 인쇄 */
 @media print{

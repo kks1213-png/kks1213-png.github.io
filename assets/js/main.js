@@ -8,7 +8,7 @@
 
   var VIEWS = ['home', 'programs', 'news', 'gallery'];
   var SECTION_VIEW = {
-    about: 'home', instructor: 'home', contact: 'home',
+    about: 'home', instructor: 'home', shop: 'home', books: 'home', b2b: 'home', contact: 'home',
     programs: 'programs', cert: 'programs',
     news: 'news',
     gallery: 'gallery', visit: 'gallery'
