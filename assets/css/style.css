@@ -429,7 +429,7 @@ figure{margin:0}
 .shop-store{display:flex;justify-content:center;margin-top:16px}
 .shop-store .btn{width:100%;max-width:420px}
 @media (min-width:560px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:980px){.shop-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+@media (min-width:860px){.shop-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}}
 
 /* ---------- 출간 도서 ---------- */
 .book-layout{display:grid;gap:22px;align-items:start}
