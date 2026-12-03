@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://kks1213-png.github.io/sitemap.xml
+Sitemap: https://piumedu.co.kr/sitemap.xml
