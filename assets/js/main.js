@@ -293,6 +293,139 @@
     });
   }
 
+  /* ---------- 도서 구매 신청 모달 ---------- */
+  var orderModal = document.getElementById('bookOrder');
+  var orderForm = document.getElementById('bookOrderForm');
+  var orderPreview = document.getElementById('bookOrderPreview');
+  var orderCloseBtn = document.getElementById('bookOrderClose');
+  var orderMailBtn = document.getElementById('bookOrderMail');
+  var orderCopyBtn = document.getElementById('bookOrderCopy');
+  var BOOK_TEL = '01026489279';
+  var BOOK_MAIL = 'ks1213@naver.com';
+  var lastOrderOpener = null;
+
+  function orderVal(id) {
+    var el = document.getElementById(id);
+    return el && el.value ? el.value.trim() : '';
+  }
+
+  function buildOrderMessage() {
+    return [
+      '[피움에듀컴퍼니 도서 구매 신청]',
+      '· 도서: 『꽃을 사랑하는 방법』 100종 완간본',
+      '· 신청 형태: ' + (orderVal('boType') || '전자책 PDF 25,900원'),
+      '· 수량: ' + (orderVal('boQty') || '1') + '권',
+      '· 이름: ' + (orderVal('boName') || '-'),
+      '· 연락처: ' + (orderVal('boPhone') || '-'),
+      '· 이메일: ' + (orderVal('boEmail') || '-'),
+      '· 받으실 시기: ' + (orderVal('boDate') || '-'),
+      '· 남기실 말씀: ' + (orderVal('boMemo') || '-')
+    ].join('\n');
+  }
+
+  function showOrderPreview(msg) {
+    if (!orderPreview) return;
+    orderPreview.textContent = msg;
+    orderPreview.classList.add('show');
+    orderPreview.style.color = '';
+  }
+
+  function checkOrderFields() {
+    var missing = [];
+    if (!orderVal('boName')) missing.push('boName');
+    if (!orderVal('boPhone') && !orderVal('boEmail')) missing.push('boPhone');
+    if (missing.length) {
+      var label = orderVal('boName') ? '연락처 또는 이메일' : '성함';
+      if (orderPreview) {
+        orderPreview.textContent = label + '을(를) 적어 주세요. 연락받으실 곳이 있어야 신청이 전달됩니다.';
+        orderPreview.classList.add('show');
+        orderPreview.style.color = '#9A4A35';
+      }
+      var target = document.getElementById(missing[0]);
+      if (target) target.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function copyText(text, btn) {
+    var done = function () {
+      if (!btn) return;
+      var original = btn.textContent;
+      btn.textContent = '복사했어요 ✓';
+      setTimeout(function () { btn.textContent = original; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function openOrder() {
+    if (!orderModal) return;
+    lastOrderOpener = document.activeElement;
+    orderModal.hidden = false;
+    document.body.classList.add('modal-open');
+    var first = document.getElementById('boName');
+    if (first) setTimeout(function () { first.focus(); }, 60);
+  }
+
+  function closeOrder() {
+    if (!orderModal || orderModal.hidden) return;
+    orderModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastOrderOpener && lastOrderOpener.focus) lastOrderOpener.focus();
+  }
+
+  document.querySelectorAll('[data-order-open]').forEach(function (btn) {
+    btn.addEventListener('click', openOrder);
+  });
+  if (orderCloseBtn) orderCloseBtn.addEventListener('click', closeOrder);
+  if (orderModal) orderModal.addEventListener('click', function (e) {
+    if (e.target === orderModal) closeOrder();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && orderModal && !orderModal.hidden) closeOrder();
+  });
+
+  if (orderForm) {
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!checkOrderFields()) return;
+      var msg = buildOrderMessage();
+      showOrderPreview(msg);
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      window.location.href = 'sms:' + BOOK_TEL + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+    });
+  }
+
+  if (orderMailBtn) {
+    orderMailBtn.addEventListener('click', function () {
+      if (!checkOrderFields()) return;
+      var msg = buildOrderMessage();
+      showOrderPreview(msg);
+      var who = orderVal('boName') || '독자';
+      var subject = '[도서 구매 신청] 꽃을 사랑하는 방법 — ' + who;
+      window.location.href = 'mailto:' + BOOK_MAIL +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(msg);
+    });
+  }
+
+  if (orderCopyBtn) {
+    orderCopyBtn.addEventListener('click', function () {
+      var msg = buildOrderMessage();
+      showOrderPreview(msg);
+      copyText(msg, orderCopyBtn);
+    });
+  }
+
   /* ---------- 스크롤 등장 ---------- */
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
