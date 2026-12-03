@@ -313,7 +313,7 @@
     return [
       '[피움에듀컴퍼니 도서 구매 신청]',
       '· 도서: 『꽃을 사랑하는 방법』 100종 완간본',
-      '· 신청 형태: ' + (orderVal('boType') || '전자책 PDF 25,900원'),
+      '· 신청 형태: ' + (orderVal('boType') || '전자책 PDF 19,800원'),
       '· 수량: ' + (orderVal('boQty') || '1') + '권',
       '· 이름: ' + (orderVal('boName') || '-'),
       '· 연락처: ' + (orderVal('boPhone') || '-'),
