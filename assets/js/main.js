@@ -426,6 +426,94 @@
     });
   }
 
+  /* ---------- 방문자 카운터 (오늘 · 누적) ----------
+     Abacus(https://abacus.jasoncameron.dev) 무료 카운팅 API 사용.
+     · namespace: piumedu.co.kr / key: total, today-YYYY-MM-DD (한국 시간 기준)
+     · 세션 처음 방문 → hit(증가), 같은 세션 새로고침 → get(조회)로 중복 집계 방지
+     · API가 실패하면 숫자 없이 카운터만 숨긴다 (가짜 숫자 금지) */
+  var visitBox = document.getElementById('visitCounter');
+
+  if (visitBox) {
+    var COUNT_API = 'https://abacus.jasoncameron.dev/';
+    var COUNT_NS = 'piumedu.co.kr';
+
+    var kstDate = (function () {
+      try {
+        var parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(new Date());
+        var map = {};
+        parts.forEach(function (p) { map[p.type] = p.value; });
+        return map.year + '-' + map.month + '-' + map.day;
+      } catch (e) {
+        var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        return d.getUTCFullYear() + '-' +
+          String(d.getUTCMonth() + 1).padStart(2, '0') + '-' +
+          String(d.getUTCDate()).padStart(2, '0');
+      }
+    })();
+
+    var SESSION_KEY = 'pium-visit-' + kstDate;
+    var counted = false;
+    try { counted = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
+
+    function readCounter(key, bump) {
+      var url = COUNT_API + (bump ? 'hit/' : 'get/') + COUNT_NS + '/' + key;
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 7000) : null;
+
+      return fetch(url, {
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) throw new Error('counter ' + res.status);
+        return res.json();
+      }).then(function (data) {
+        if (!data || typeof data.value !== 'number' || data.value < 0) {
+          throw new Error('counter value');
+        }
+        return data.value;
+      }).finally(function () {
+        if (timer) clearTimeout(timer);
+      });
+    }
+
+    function fmt(n) { return n.toLocaleString('ko-KR'); }
+
+    Promise.allSettled([
+      readCounter('today-' + kstDate, !counted),
+      readCounter('total', !counted)
+    ]).then(function (results) {
+      var today = results[0].status === 'fulfilled' ? results[0].value : null;
+      var total = results[1].status === 'fulfilled' ? results[1].value : null;
+
+      var todayEl = document.getElementById('visitToday');
+      var totalEl = document.getElementById('visitTotal');
+      var textEl = visitBox.querySelector('.visit-counter-text');
+
+      if (today === null && total === null) return; // 둘 다 실패 → 숨긴 채로 둠
+
+      if (today !== null && total !== null && textEl) {
+        textEl.innerHTML = '오늘 <b id="visitToday">' + fmt(today) + '</b> · 누적 <b id="visitTotal">' + fmt(total) + '</b>';
+      } else if (today !== null) {
+        if (todayEl) todayEl.textContent = fmt(today);
+        if (textEl) textEl.innerHTML = '오늘 <b id="visitToday">' + fmt(today) + '</b> 방문';
+      } else {
+        if (totalEl) totalEl.textContent = fmt(total);
+        if (textEl) textEl.innerHTML = '누적 <b id="visitTotal">' + fmt(total) + '</b> 방문';
+      }
+
+      visitBox.hidden = false;
+
+      if (!counted) {
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+      }
+    }).catch(function () {
+      /* 실패 시 카운터 영역만 조용히 숨긴다 */
+    });
+  }
+
   /* ---------- 스크롤 등장 ---------- */
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
