@@ -162,7 +162,7 @@ figure{margin:0}
   .hero-inner{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
   .hero-photo-card{order:2}
   .hero-copy{order:1}
-  .hero-quick{grid-template-columns:repeat(4,1fr)}
+  .hero-quick{grid-template-columns:repeat(3,1fr)}
 }
 
 /* 키워드 띠 */
