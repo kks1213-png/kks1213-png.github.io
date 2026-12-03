@@ -138,7 +138,7 @@ figure{margin:0}
 .hero{padding:18px 0 8px;position:relative;overflow:hidden}
 .hero-inner{display:grid;gap:22px}
 .hero-photo-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--sage-soft);box-shadow:var(--shadow-lg)}
-.hero-photo-card img{width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 22%}
+.hero-photo-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
 .hero-badge{
   position:absolute;left:14px;right:14px;bottom:14px;
   background:rgba(31,58,46,.82);color:#fff;border-radius:16px;padding:12px 15px;
@@ -162,7 +162,6 @@ figure{margin:0}
   .hero-inner{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
   .hero-photo-card{order:2}
   .hero-copy{order:1}
-  .hero-photo-card img{aspect-ratio:4/4.9}
   .hero-quick{grid-template-columns:repeat(4,1fr)}
 }
 
