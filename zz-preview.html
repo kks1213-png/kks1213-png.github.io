@@ -9,6 +9,19 @@
 </style>
 </head>
 <body>
-<iframe src="/index.html?v=1203a" title="mobile preview" width="390" height="844"></iframe>
+<iframe src="/index.html?v=1203d" title="mobile preview" width="390" height="844"></iframe>
+<script>
+(function(){
+  var f=document.querySelector('iframe');
+  var h=decodeURIComponent(location.hash.slice(1));
+  if(!h) return;
+  if(h.indexOf('scroll=')===0){
+    var y=parseInt(h.slice(7),10)||0;
+    f.addEventListener('load',function(){try{f.contentWindow.scrollTo(0,y);}catch(e){}});
+  }else{
+    f.src='/index.html?v=1203d#'+h;
+  }
+})();
+</script>
 </body>
 </html>
