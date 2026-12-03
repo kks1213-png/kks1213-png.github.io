@@ -497,7 +497,7 @@ figure{margin:0}
 .book-for-note{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:12.4px;color:var(--muted);line-height:1.65}
 .book-for-note b{color:var(--forest)}
 @media (min-width:860px){
-  .book-why{grid-template-columns:1.32fr .68fr;gap:14px;align-items:start}
+  .book-why{grid-template-columns:1.32fr .68fr;gap:14px}
 }
 /* 구매 신청 모달 */
 body.modal-open{overflow:hidden}
