@@ -482,6 +482,24 @@ figure{margin:0}
 .book-actions .btn{flex:1 1 160px}
 .book-note{margin-top:12px;font-size:11.8px;color:var(--muted);line-height:1.65}
 
+/* 책 소개 포인트 */
+.book-why{margin-top:24px;display:grid;gap:12px}
+.book-points,.book-for{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm)}
+.book-points-label{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--coral)}
+.book-points h3,.book-for h3{font-size:17.5px;margin:5px 0 13px}
+.book-points ul{display:grid;gap:13px}
+.book-points li{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start}
+.book-point-num{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:var(--sage-soft);color:var(--forest);font-size:11.5px;font-weight:800;font-family:var(--sans);letter-spacing:0;margin-top:1px}
+.book-points li b{display:block;font-size:13.8px;color:var(--ink);line-height:1.5;letter-spacing:-.02em}
+.book-points li p{font-size:12.8px;color:var(--muted);line-height:1.62;margin-top:3px}
+.book-for ul{display:grid;gap:9px}
+.book-for li{position:relative;padding-left:21px;font-size:13.2px;color:var(--ink);line-height:1.6}
+.book-for li::before{content:"✓";position:absolute;left:0;top:-1px;color:var(--sage);font-weight:800}
+.book-for-note{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:12.4px;color:var(--muted);line-height:1.65}
+.book-for-note b{color:var(--forest)}
+@media (min-width:860px){
+  .book-why{grid-template-columns:1.32fr .68fr;gap:14px;align-items:start}
+}
 /* 구매 신청 모달 */
 body.modal-open{overflow:hidden}
 .order-modal{position:fixed;inset:0;z-index:220;background:rgba(16,28,22,.55);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
