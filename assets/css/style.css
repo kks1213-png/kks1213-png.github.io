@@ -511,7 +511,7 @@ figure{margin:0}
 .grp-actions{display:flex;flex-wrap:wrap;gap:8px;padding:16px 18px 18px;margin-top:auto}
 .grp-actions .btn{flex:1 1 130px;justify-content:center;white-space:nowrap}
 .grp-shots{display:grid;gap:9px;margin-top:18px}
-@media (min-width:700px){.grp-shots{grid-template-columns:repeat(6,1fr);gap:11px}.grp-shot{grid-column:span 2}.grp-shot:nth-child(-n+2){grid-column:span 3}}
+@media (min-width:700px){.grp-shots{grid-template-columns:repeat(12,1fr);gap:11px}.grp-shot{grid-column:span 3}.grp-shot:nth-child(-n+2){grid-column:span 6}}
 .grp-shot{position:relative;margin:0;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);background:var(--sage-soft);box-shadow:var(--shadow-sm)}
 .grp-shot img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
 .grp-shot:hover img{transform:scale(1.03)}
