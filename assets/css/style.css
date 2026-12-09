@@ -515,6 +515,7 @@ figure{margin:0}
 .grp-shot{position:relative;margin:0;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);background:var(--sage-soft);box-shadow:var(--shadow-sm)}
 .grp-shot img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
 .grp-shot:hover img{transform:scale(1.03)}
+.grp-shot img.is-top{object-position:50% 32%}
 .grp-shot img.is-contain{object-fit:contain;aspect-ratio:4/3;background:var(--ivory-2)}
 .grp-shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 9px;color:#fff;font-size:11.8px;font-weight:650;line-height:1.35;background:linear-gradient(transparent,rgba(20,35,27,.55) 40%,rgba(20,35,27,.9))}
 .grp-shot figcaption span{display:block;font-size:10.5px;font-weight:500;opacity:.86;margin-top:2px}
