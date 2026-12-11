@@ -474,6 +474,21 @@ figure{margin:0}
 .shop-body p{font-size:12.8px;color:var(--muted);line-height:1.68}
 .shop-body .shop-price{font-family:var(--serif);font-size:17.5px;color:var(--forest);font-weight:600;margin-top:auto;line-height:1.4}
 .shop-body .btn{margin-top:4px}
+.shop-season{
+  margin-top:26px;padding-top:24px;border-top:1px solid var(--line);
+}
+.shop-season-head{max-width:60ch;margin:0 auto 18px;text-align:center}
+.shop-season-head h3{font-size:clamp(19px,3.8vw,25px);margin-top:6px}
+.shop-season-head p{color:var(--muted);font-size:14px;line-height:1.72;margin-top:8px}
+.shop-season-grid{display:grid;gap:14px}
+@media (min-width:760px){.shop-season-grid{grid-template-columns:1fr 1fr;gap:16px}}
+.shop-season .shop-media img{aspect-ratio:3/2}
+.shop-season .shop-body h3{font-size:17px}
+.shop-body .shop-note-line{
+  font-family:var(--sans);font-size:12.2px;font-weight:650;color:var(--forest-2);
+  background:var(--sage-soft);border-radius:999px;padding:6px 11px;display:inline-block;
+  margin-top:auto;align-self:flex-start;line-height:1.4;
+}
 .shop-store{display:flex;justify-content:center;margin-top:16px}
 .shop-store .btn{width:100%;max-width:420px}
 .shop-works{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}
